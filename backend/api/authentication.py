@@ -10,11 +10,12 @@ class CustomJWTAuthentication(JWTAuthentication):
             
             # Create a simple user object with the payload
             class SimpleUser:
-                def __init__(self, user_id):
+                def __init__(self, user_id, token):
                     self.id = user_id
                     self.is_authenticated = True
-                    self.payload = validated_token
+                    self.is_active = True
+                    self.payload = token
             
-            return SimpleUser(user_id)
+            return SimpleUser(user_id, validated_token)
         except Exception as e:
             raise AuthenticationFailed(f'User not found: {str(e)}')
